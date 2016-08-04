@@ -74,7 +74,7 @@ Both Squeel and Baby Squeel use `instance_exec` to dynamically change what `self
 
 Take this example:
 
-```
+```ruby
 class DogQuery
   def dog_name
     'Fido'
