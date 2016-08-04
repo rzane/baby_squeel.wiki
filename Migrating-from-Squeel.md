@@ -54,16 +54,49 @@ Dog.where.has { i_am_not_a_real_column == 'uber hax' }
 #=> BabySqueel::NotFoundError: There is no column or association named 'i_am_not_a_real_column' for Dog.
 ```
 
-Okay, cool. Let's try Squeel.
+Okay, cool. Let's try the original Squeel:
 
 ```ruby
 Dog.where { i_am_not_a_real_column == 'uber hax' }
-Dog Load (0.2ms)  SELECT "dogs".* FROM "dogs" WHERE "dogs"."i_am_not_a_real_column" = 'uber hax'
+#=> Dog Load (0.2ms)  SELECT "dogs".* FROM "dogs" WHERE "dogs"."i_am_not_a_real_column" = 'uber hax'
 ```
 
-Baby Squeel tries to protect you from typos by checking:
+As you can see, the original Squeel just assumes it's a column. Baby Squeel tries to protect you from typos by checking:
 
 ```ruby
 Dog.column_names.includes?('i_am_not_a_real_column')
 Dog.reflect_on_association(:i_am_not_a_real_column)
 ```
+
+## `instance_exec` and `#my`
+
+Both Squeel and Baby Squeel use `instance_exec` to dynamically change what `self` is within DSL blocks. This is why they seem so magical 🌈 . However, the use `instance_exec` can sometimes confuse the hell out of you.
+
+Take this example:
+
+```
+class DogQuery
+  def dog_name
+    'Fido'
+  end
+
+  def execute
+    Dog.where.has { name == dog_name }
+  end
+end
+
+DogQuery.new.execute
+#=> BabySqueel::NotFoundError: There is no column or association named 'dog_name' for Dog.
+```
+
+Baby Squeel seems to think `dog_name` is a column. Because `self` no longer refers to the instance of `DogQuery`. 
+
+The original Squeel offers two strategies for working around this:
+
+```ruby
+Dog.where { |t| t.name == dog_name } # giving arity to the block
+Dog.where { name == my{ dog_name } } # using #my
+```
+
+Baby Squeel does not support `#my`, because it is... weird. Just give arity to the block and call it a day. If you don't feel like making this migration right now, see [Compatibility mode](/compatibility-mode).
+
