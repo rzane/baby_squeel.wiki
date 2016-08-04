@@ -19,7 +19,11 @@ having {}   ->    when_having {}
 joins {}    ->    joining {}
 ```
 
-The one exception is `includes`. Baby Squeel does not offer a DSL for `includes { dog.owner }`, and that's because it isn't very useful. You could just as easily use `.includes(dog: :owner)`
+The one exception is `includes`, so just change:
+
+```ruby
+includes { dog.owner }     ->    includes(dog: :owner)
+```
 
 If you don't feel like making this migration right now, see [Compatibility mode](/compatibility-mode).
 
