@@ -64,7 +64,7 @@ Dog.where { i_am_not_a_real_column == 'uber hax' }
 As you can see, the original Squeel just assumes it's a column. Baby Squeel tries to protect you from typos by checking:
 
 ```ruby
-Dog.column_names.includes?('i_am_not_a_real_column')
+Dog.column_names.include?('i_am_not_a_real_column')
 Dog.reflect_on_association(:i_am_not_a_real_column)
 ```
 
