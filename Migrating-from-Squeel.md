@@ -25,7 +25,7 @@ The one exception is `includes`, so just change:
 includes { dog.owner }     ->    includes(dog: :owner)
 ```
 
-If you don't feel like making this migration right now, see [Compatibility mode](compatibility-mode).
+If you don't feel like making this migration right now, see [Compatibility mode](Compatibility-Mode).
 
 ## SQL Literals
 
@@ -43,7 +43,7 @@ To:
 Dog.where.has { sql('name') == 'Fido' }
 ```
 
-If you don't feel like making this migration right now, see [Compatibility mode](compatibility-mode).
+If you don't feel like making this migration right now, see [Compatibility mode](Compatibility-Mode).
 
 ## Non-existent columns
 
@@ -98,5 +98,5 @@ Dog.where { |t| t.name == dog_name } # giving arity to the block
 Dog.where { name == my{ dog_name } } # using #my
 ```
 
-Baby Squeel does not support `#my`, because it is... weird. Just give arity to the block and call it a day. If you don't feel like making this migration right now, see [Compatibility mode](compatibility-mode).
+Baby Squeel does not support `#my`, because it is... weird. Just give arity to the block and call it a day. If you don't feel like making this migration right now, see [Compatibility mode](Compatibility-Mode).
 
