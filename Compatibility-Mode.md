@@ -5,7 +5,7 @@ To enable it, go ahead and throw this in an initializer:
 ```ruby
 # config/initializers/baby_squeel.rb
 BabySqueel.configure do |config|
-  config.enable_compat!
+  config.enable_compatibility!
 end
 ```
 
