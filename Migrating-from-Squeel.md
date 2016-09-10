@@ -27,6 +27,20 @@ includes { dog.owner }     ->    includes(dog: :owner)
 
 If you don't feel like making this migration right now, see [Compatibility mode](Compatibility-Mode).
 
+## Polymorphic associations
+
+In Squeel, you might query a polymorphic association like so:
+
+```ruby
+Note.joins { notable(Person).outer }
+```
+
+In order to keep the usage of `method_missing` simple, BabySqueel uses it's chaining API to support polymorphic associations:
+
+```ruby
+Note.joins { notable.of(Person).outer }
+```
+
 ## SQL Literals
 
 Squeel uses backticks (`) for SQL literals. While there is [very sound reasoning behind this decision](https://ernie.io/2012/05/30/sql-literals-in-squeel-or-overriding-backticks-in-ruby/), I feel that using backticks makes SQL literals blend in a little too much. I wanted it to be obvious that SQL literals were being used.
